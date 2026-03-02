@@ -1,0 +1,27 @@
+{
+  "name": "Rooted Android Codespace",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "forwardPorts": [8080, 5555],
+  "portsAttributes": {
+    "8080": {
+      "label": "Android Web UI",
+      "onAutoForward": "notify"
+    },
+    "5555": {
+      "label": "ADB",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "bash .devcontainer/setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-azuretools.vscode-docker"
+      ]
+    }
+  },
+  "remoteUser": "root"
+}
